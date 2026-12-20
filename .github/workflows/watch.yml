@@ -3,16 +3,14 @@ name: Cinema City watchdog
 # Zkontroluje rozpis Cinema City a když přibudou termíny Duny: Část třetí v IMAXu,
 # založí issue (GitHub z něj pošle e-mail i push do appky).
 #
-# Naplánováno 4× za hodinu, i když cílem je detekce do ~30 minut: GitHub
-# u scheduled workflows běhy pod zátěží houfně zahazuje (naměřeno 1 z 8).
-# Přebývající běhy nic nestojí (veřejné repo) a nic nerozbijí — hlášení se
-# odvíjí od stavu v state/seen.json, ne od času, takže běh navíc jen zjistí,
-# že se nic nezměnilo, a mlčí. Minuty schválně mimo :00 a :30 a rozprostřené,
-# ať netrefí stejnou špičku.
+# Naplánováno 2× za hodinu (cíl: detekce zhruba do hodiny). GitHub
+# u scheduled workflows běhy pod zátěží zahazuje (naměřeno 1 z 8), proto dva
+# rozprostřené časy místo jednoho — když jeden vypadne, druhý ho pokryje.
+# Běh navíc nic nerozbije: hlášení se odvíjí od stavu v state/seen.json, ne od
+# času. Minuty schválně mimo :00 a :30, ať netrefí špičku.
 on:
   schedule:
-    - cron: "8,38 * * * *"
-    - cron: "21,51 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       force_report:
